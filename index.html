@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+   <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  
+  <title>Eng-janala</title>
+
+ <style>
+
+  
+body{
+ 
+  font-family:sans-serif;
+}
+
+/* Neon button */
+.neon-btn{
+  position:relative;
+  padding:1rem 2rem;
+  font-weight:700;
+  
+   text-shadow:0 0 8px rgb(10, 171, 225);
+  box-shadow:0 0 12px rgb(31, 151, 221), inset 0 0 12px rgb(126, 199, 241);
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform .15s ease;
+}
+.neon-btn:hover{
+   transform:scale(1.05);
+    background-color: #679af9;
+    border-radius:6px;
+  color:rgb(12, 13, 13);
+  font-weight:700;
+  background:#679af9;
+  border:1px solid rgb(104, 206, 235);
+  text-shadow:0 0 8px rgb(10, 171, 225);
+  box-shadow:0 0 12px rgb(31, 151, 221), inset 0 0 12px rgb(126, 199, 241);
+
+}
+
+
+.shad {
+   
+ 
+  text-shadow:0 0 8px rgb(46, 240, 243);
+  
+
+}
+
+/* particle bubble */
+
+@keyframes fly {
+  from{transform:translate(0,0) scale(1);opacity:1;}
+  to{transform:var(--move);opacity:0;}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+      @keyframes fade {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+
+    
+  @keyframes spin {
+        0% { transform: rotate(0deg); }
+        50% { transform: rotate(180deg); }
+      }
+      
+     
+       @keyframes bounceIn {
+        0% {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        60%{
+          transform: scale(1.2);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1);
+        }
+     
+      }
+ 
+      .animate-bouncein {
+        animation: bounceIn 1s ease-out forwards;
+      }
+       
+      .animate-fade {
+        animation: fade 3s ease-in-out infinite alternate;
+      }
+
+      .animate-gradient {
+        background: linear-gradient(-45deg,rgb(227, 241, 241), rgb(199, 234, 241), rgb(230, 246, 246), rgb(238, 241, 241));
+        background-size: 300% 300%;
+        animation: gradientMove 3s ease infinite alternate;
+      }
+
+
+       .animate-spin {
+        animation: spin 2s linear infinite;
+      }
+
+
+
+       @keyframes wave {
+        0% { transform: rotate(0deg); }
+        20% { transform: rotate(20deg); }
+        40% { transform: rotate(-15deg); }
+        60% { transform: rotate(10deg); }
+        80% { transform: rotate(-5deg); }
+        100% { transform: rotate(0deg); }
+      }
+
+      .animate-wave {
+        display: inline-block;
+        animation: wave 2s ease-in-out infinite;
+      }
+
+     
+    </style>
+
+</head>
+
+
+<body  class=" animate-gradient">
+
+<!--hader-->
+
+<header >
+
+  
+ <nav class="    px-10 py-5 grid grid-cols-2   bg-blue-100 border-1 border-b-1 border-gray-400">
+  <!--1-->
+<div  class="   flex gap-2 items-center justify-start ">
+  <h1 class="font-bold text-lg   transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-130">English</h1> 
+  <img class="transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-130"  src="logo.png" alt="">
+  <h1 class=" text-lg   transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-130">জানালা</h1>
+</div>
+<!--2-->
+<div class="flex gap-2 justify-end ">
+<!-- Desktop Buttons (Medium screen and up) -->
+<div class="  hidden md:flex gap-4">
+  <button id="faqBtn" id="gloryBtn"  class="shadow-lg neon-btn   mt-4 btn text-blue-700 text-semibold  transition delay-150 duration-500 ease-in-out hover:-translate-y-1 hover:scale-110 hover:text-white hover:bg-blue-400"></h1>FAQ<h1 class="animate-wave text-xl">😎</h1></button> <!-- FAQ -->
+  <button id="learnBtn" class=" shadow-lg  neon-btn   mt-4 btn text-blue-700 text-semibold  transition delay-150 duration-500 ease-in-out hover:-translate-y-1 hover:scale-110 hover:text-white hover:bg-blue-400">Learn<h1 class="animate-wave  text-xl">✨</h1></button> <!-- Learn -->
+  <button id="logoutBtn" class=" shadow-lg  neon-btn     mt-4 btn text-blue-700 text-semibold  transition delay-150 duration-500 ease-in-out hover:-translate-y-1 hover:scale-120 hover:text-white hover:bg-blue-400">Logout<h1 class="animate-wave  text-xl">👋</h1></button> <!-- Logout -->
+   <div class=" shad animate-spin text-center">🚀</div>
+</div>
+
+<!-- Mobile Menu (Small screens) -->
+<div class="relative md:hidden h-8 ">
+ 
+  <h1 id="mobileMenuBtn" class=" neon-btn shadow-lg ml-30   rounded-lg  bg-white transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-110 hover:text-white hover:bg-blue-400   focus:outline-none  font-bold">
+    ⋮
+    
+  </h1>
+    
+
+  <div id="mobileMenu" class="hidden backdrop-blur-sm rounded-lg shadow-lg right-0 mt-2 px-2 py-2 w-40  grid grid-rows-3  gap-2   ">
+    <button id="faqBtn"     class=" neon-btn text-left shadow-lg  mt-4 btn text-blue-700 text-semibold  transition delay-150 duration-500 ease-in-out hover:-translate-y-1 hover:scale-110 hover:text-white hover:bg-blue-400">FAQ<h1 class="animate-wave text-xl">😎</h1></button>
+    <button id="learnBtn"   class=" neon-btn  text-left shadow-lg  mt-4 btn text-blue-700 text-semibold  transition delay-150 duration-500 ease-in-out hover:-translate-y-1 hover:scale-110 hover:text-white hover:bg-blue-400"> Learn<h1 class="animate-wave  text-xl">✨</h1></button>
+    <button id="logoutBtn"  class=" neon-btn text-left shadow-lg  mt-4 btn text-blue-700 text-semibold  transition delay-150 duration-500 ease-in-out hover:-translate-y-1 hover:scale-110 hover:text-white hover:bg-blue-400">Logout<h1 class="animate-wave  text-xl">👋</h1></button>
+    
+  </div>
+</div>
+</div>
+</nav>
+
+
+
+
+
+<!--middel log in sec and also FAQ hide sec when it click FAQ button-->
+<!--full log in section-->
+ 
+
+  <!--id1-section-->
+
+
+  <!--sec1-->
+  
+
+
+
+<section id="section" >
+  <div class="  px-15 py-15 grid grid-cols-2 items-center">
+  <!--text-->
+<div class="">
+  
+<h6 class="font-bold text-5xl mt-5 transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-110">English <span class="font-bold text-blue-400 text-5xl mt-5 transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-110">is Easy!!</span>    <span class="shad animate-wave text-center transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-110 ">✨</span></h6>
+ 
+<h2 class="mt-5 transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-110">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ</h2>
+
+<fieldset class="fieldset   rounded-box w-xs  p-4">
+  <legend class="fieldset-legend"></legend>
+
+  <label class="label"></label>
+  <input id="username" type="text" class="input transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110" placeholder="Your Name" />
+
+  <label class="label"></label>
+  <input id="password" type="password" class="input transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110" placeholder="Password" />
+
+ 
+<button id="loginBtn" class="neon-btn mt-4 btn text-white bg-blue-400 transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110 hover:bg-blue-300 ">
+  Get Start <h1 class="animate-wave shad text-xl">😊</h1>
+</button>
+
+</fieldset>
+
+</div>
+<!--img-->
+<div class="shad" >
+<img class="animate-bouncein  transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-110" src="hero-student.png" alt="">
+</div>
+</div>
+</section>
+ 
+<!--id2-section-2-->
+
+
+
+
+
+<!--sec2-->
+ 
+<section id="section-2" class="py-10  ">
+  <div class="mb-5 ">
+    <h2 class="text-center mb-20 text-3xl font-bold ">
+      <span class="text-blue-500">Let's</span> Learn Vocabularies<br class="lg:hidden"><span class="animate-wave text-center text-3xl animate-fade pr-10 mr-10 shad mt-2 ">✨</span>
+    </h2>
+  </div>
+
+  <!-- Lesson Buttons -->
+  <div id="lessonContainer" class=" mt-35  flex flex-wrap justify-center gap-4"></div>
+
+  <!-- Word Cards -->
+  <div id="wordContainer" class="   backdrop-blur-sm  mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-10"></div>
+
+  <!-- Modal -->
+  <dialog id="wordModal" class="modal backdrop-blur-sm   ">
+    <div class="modal-box ">
+      <h3 id="modalWord" class="font-bold text-2xl text-blue-600"></h3>
+      <p id="modalPronunciation" class="text-gray-500 mb-2"></p>
+      <p id="modalMeaning" class="text-gray-700 text-lg mb-4"></p>
+       <div class="animate-wave text-3xl shad">🚀</div>
+      <div class="modal-action">
+       
+        <form method="dialog">
+          <button class=" mt-4 neon-btn btn text-white bg-blue-500 transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110 hover:bg-indigo-500">completed</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+
+
+  <div class="grid grid-rows-2 py-14 bg-base-300 rounded-xl mx-5 text-center my-10">
+  <h1 class=" text-lg  text-gray-600">আপনি এখনো কোন Lesson Select করেন </h1>
+  <h1 class="font-bold text-3xl">একটি Lesson Select করুন।</h1>
+</div>
+</section>
+
+
+ 
+
+
+<!--id3-FAQ-->
+
+ <h2 class="text-center text-3xl font-bold  py-25  lg:hidden ">
+        
+          <span class="animate-wave shad text-5xl pr-12 mr-10">🤓</span>
+        
+      
+    </h2>
+
+
+<section id="faq" class="backdrop-blur-sm  w-full  p-6 animate-gradient  ">
+    <h2 class="text-center text-3xl font-bold mb-8 py-5 ">
+      <span class="text-blue-500">Frequently</span> Asked Questions<span class="animate-wave shad text-3xl">😎</span>
+    </h2>
+
+    <!-- FAQ List -->
+    <div class="space-y-4 ">
+
+      <!-- FAQ Item 1-->
+      <div x-data="{ open: false }" class=" shadow-lg border border-gray-200 rounded-md bg-base-300">
+        <button 
+          @click="open = !open" 
+          class="w-full flex justify-between items-center p-4 text-left font-medium text-gray-800 focus:outline-none"
+        >
+          <span>1. How can I start learning English on this website? <span class="animate-wave text-center text-2xl shad ">🤔</span> </span>
+          <span class="text-xl font-bold text-blue-500" x-text="open ? '−' : '+'"></span>
+        </button>
+        <div x-show="open" x-transition class="px-6 pb-4 text-sm text-gray-600">
+          You can start by exploring our beginner lessons, interactive exercises, and quizzes. We also offer structured courses to guide you step by step.<span class="animate-wave shad text-center text-2xl ">😀</span>
+        </div>
+      </div>
+
+      <!-- FAQ Item 2-->
+      <div x-data="{ open: false }" class=" shadow-lg  border border-gray-200 rounded-md bg-base-300">
+        <button @click="open = !open" class="w-full flex justify-between items-center p-4 text-left font-medium text-gray-800 focus:outline-none">
+          <span>2. Is this website free to use?<span class="animate-wave text-center text-2xl shad ">🤔</span></span>
+          <span class="text-xl font-bold text-blue-500" x-text="open ? '−' : '+'"></span>
+        </button>
+        <div x-show="open" x-transition class="px-6 pb-4 text-sm text-gray-600">
+          Yes, most of our content is free to access, with premium options available for advanced learners.<span class="animate-wave shad text-center text-2xl ">😀</span>
+        </div>
+      </div>
+
+      <!-- FAQ Item 3-->
+      <div x-data="{ open: false }" class="  shadow-lg  border border-gray-200 rounded-md bg-base-300">
+        <button @click="open = !open" class="w-full flex justify-between items-center p-4 text-left font-medium text-gray-800 focus:outline-none">
+          <span>3. Do I need to create an account?<span class="animate-wave text-center text-2xl shad ">🤔</span></span>
+          <span class="text-xl font-bold text-blue-500" x-text="open ? '−' : '+'"></span>
+        </button>
+        <div x-show="open" x-transition class="px-6 pb-4 text-sm text-gray-600">
+          You can browse lessons without an account, but registration allows you to save progress and access personalized features.<span class="animate-wave shad text-center text-2xl  ">😀</span>
+        </div>
+      </div>
+
+      <!-- FAQ Item 4-->
+      <div x-data="{ open: false }" class=" shadow-lg   border border-gray-200 rounded-md bg-base-300">
+        <button @click="open = !open" class="w-full flex justify-between items-center p-4 text-left font-medium text-gray-800 focus:outline-none">
+          <span>4. How can I build my English vocabulary?<span class="animate-wave text-center text-2xl shad">🤔</span></span>
+          <span class="text-xl font-bold text-blue-500" x-text="open ? '−' : '+'"></span>
+        </button>
+        <div x-show="open" x-transition class="px-6 pb-4 text-sm text-gray-600">
+          Practice with our vocabulary exercises, flashcards, and interactive games to strengthen your word knowledge.<span class="animate-wave text-center text-2xl shad">😀</span>
+        </div>
+      </div>
+
+      <!-- FAQ Item 5-->
+      <div x-data="{ open: false }" class="  shadow-lg  border border-gray-200 rounded-md bg-base-300">
+        <button @click="open = !open" class="w-full flex justify-between items-center p-4 text-left font-medium text-gray-800 focus:outline-none">
+          <span>5. Do you offer certificates for completed courses?<span class="animate-wave text-center text-2xl shad">🤔</span></span>
+          <span class="text-xl font-bold text-blue-500" x-text="open ? '−' : '+'"></span>
+        </button>
+        <div x-show="open" x-transition class="px-6 pb-4 text-sm text-gray-600">
+          Yes, we provide digital certificates for successfully completed structured courses.<span class="animate-wave text-center text-2xl shad">😀</span>
+        </div>
+      </div>
+
+    </div>
+   
+
+  </section>
+
+
+
+
+
+</header>
+
+
+
+
+<!--footer-->
+<footer  class=" backdrop-blur-sm  bg-blue-100 border-t-3 border-orange-100  h-60 mx-auto ">
+<section class="  px-15 py-15 grid grid-cols-2">
+  <!--1-->
+  <div>
+  <div  class="flex gap-2 items-center justify-start ">
+  <h1 class="font-bold text-lg    transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-130">English</h1> 
+  <img class="transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-130" src="logo.png" alt="">
+  <h1 class=" text-lg  font-bold  transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-130">জানালা</h1>
+</div>
+<h2 class="text-[#546A7F] text-sm py-2 transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-110">ইংরেজি শিখুন সহজে</h2>
+<h2 class="text-[#546A7F] text-sm transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-110">Providing ED-Tech Applications since 2025</h2>
+</div>
+  <!--2-->
+  <div class="grid grid-row-2 justify-end " >
+    <div>
+  <h2 class="text-[#546A7F] text-md font-bold transition delay-150 duration-400 ease-in-out hover:-translate-y-1 hover:scale-110 ">Follow Us</h2>
+  </div>
+  <div class="flex gap-2 ">
+    <img class="w-6 h-6 transition delay-150 duration-400 ease-in-out hover:-translate-y-2 hover:scale-150" src="fb-thumb.png" alt="">
+    <img class="w-6 h-6 transition delay-150 duration-400 ease-in-out hover:-translate-y-2 hover:scale-150" src="youtube-thumb.png" alt="">
+    <img class="w-6 h-6 transition delay-150 duration-400 ease-in-out hover:-translate-y-2 hover:scale-150" src="instagram-thumb.png" alt="">
+    <img class="w-6 h-6 transition delay-150 duration-400 ease-in-out hover:-translate-y-2 hover:scale-150" src="github-thumb.png" alt="">
+  </div>
+  </div>
+</section>
+</footer>
+
+
+  <script src="index.js"></script>
+  
+
+ 
+</body>
+</html>
+
+
+
+
+
+
+
+
